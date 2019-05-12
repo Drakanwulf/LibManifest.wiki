@@ -12,18 +12,19 @@ LibManifest is a standalone support add-on that builds a table of manifest direc
 LibManifest contains bootstrapping code to load itself only one time.
 * LibManifest creates new global control entries whenever it has not been loaded before.
 * LibManifest fails all duplicate start up attempts that occur after its initial start up.
-* LibManifest creates a"test" table of its own directive values to verify that it is functioning correctly. You can install the "Mer TorchBug" debugging utility (e.g. \tbug LibManifest) to view an example table.
+* LibManifest creates a"test" table of its own directive values to verify that it is functioning correctly.
 
 ## API Functions:
 ### LibManifest:Create( addOnName: string )
 If a global control entry for "addOnName" exists (e.g. _G["addonName"]), this function returns a table that contains manifest directive information extracted from data that the game retains about this add-on and from information returned by other game API functions; otherwise, it returns a nil value to indicate that a control entry for "addOnName" could not be found.
 
 _Note: The "addOnName: string" syntax tells the Havok VM to fail the API call if "addOnName" does not contain a .lua alphanumeric string._
-
 #### Input:
 addOnName := a string, between 1 and 64 alphanumeric characters long, containing an add-on name (e.g. "LibManifest").
 #### Returns:
-* nil, 0 := A control entry for "addOnName" could not be found in the start up information for this character. The returned .lua table index is an invalid .lua index value.
+* nil, 0 :=
+	* nil := A control entry for "addOnName" could not be found in the start up information for this character.
+	* 0 := The returned .lua table index value is an invalid .lua index.
 * table, i := 
 	* table := Contains a pointer to the manifest information table for _G["addOnName"]
 	* i := Contains the game's index value into the AddOnManager add-ons table for your character so you won't have to waste time and CPU cycles searching for this add-on again.
@@ -33,20 +34,20 @@ This code illustrates a manifest table layout. The comment fields are informatio
 ```
 manifest = {
 	-- These values are retrieved from existing manifest directives
-	author,			-- From the Author: directive Without any special characters
+	author,		-- From the Author: directive Without any special characters
 	description,	-- From the Description: directive
-	fileName,		-- The name of this add-on's folder and manifest file
-	isEnabled,		-- ESO boolean value
+	fileName,	-- The name of this add-on's folder and manifest file
+	isEnabled,	-- ESO boolean value
 	isOutOfDate,	-- ESO boolean value
-	loadState,		-- ESO load state (i.e. loaded; not loaded)
-	title,			-- From the Title: directive without any special characters
+	loadState,	-- ESO load state (i.e. loaded; not loaded)
+	title,		-- From the Title: directive without any special characters
 
 	-- These values are retrieved from 100026 manifest directives
 	addOnVersion,	-- From the AddOnVersion: directive
-	filePath,		-- Path to this add-on's folder/directory
+	filePath,	-- Path to this add-on's folder/directory
 
 	-- These values are retrieved from 100027 manifest directives
-	isLibrary,		-- From the IsLibrary: directive
+	isLibrary,	-- From the IsLibrary: directive
 }
 ```
 ## Example
